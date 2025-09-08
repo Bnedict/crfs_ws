@@ -1,0 +1,36 @@
+
+
+<package format="2">
+  <!-- 包的名称，应与 CMakeLists.txt 中的 project 名称一致 -->
+  <name>manager_cmd</name>
+  <!-- 包的版本号，可根据实际情况修改 -->
+  <version>0.0.0</version>
+  <!-- 包的简短描述 -->
+  <description>Package for decision management</description>
+
+  <!-- 包的维护者信息 -->
+  <maintainer email="your_email@example.com">Your Name</maintainer>
+
+  <!-- 包的许可证信息 -->
+  <license>MIT</license>
+
+  <!-- 构建依赖项 -->
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>quadrotor_msgs</build_depend>
+  <build_depend>eigen3</build_depend>
+  <build_depend>Dubins2d</build_depend>
+
+  <!-- 运行依赖项 -->
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>quadrotor_msgs</exec_depend>
+  <exec_depend>eigen3</exec_depend>
+  <exec_depend>Dubins2d</exec_depend>
+  <!-- 可选：指定包的网址 -->
+  <url type="website">https://example.com</url>
+  <!-- 可选：指定包的源代码仓库 -->
+  <url type="repository">https://github.com/your_repo</url>
+
+  <!-- 可选：指定包的作者信息 -->
+  <author email="your_email@example.com">Your Name</author>
+</package>

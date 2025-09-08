@@ -1,0 +1,13 @@
+<launch>
+    <!-- 边界可视化节点 -->
+    <node name="boundary_visualization_node" pkg="boundary_vis" type="boundary_visualization_node" output="screen">
+        <!-- 边界参数 -->
+        <param name="boundary/x_min" value="-30.0" />
+        <param name="boundary/x_max" value="30.0" />
+        <param name="boundary/y_min" value="-30.0" />
+        <param name="boundary/y_max" value="30.0" />
+    </node>
+    
+    <!-- 启动RViz -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find boundary_vis)/rviz/boundary_visualization.rviz" output="screen" />
+</launch>

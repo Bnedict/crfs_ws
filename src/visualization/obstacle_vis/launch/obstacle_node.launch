@@ -1,0 +1,4 @@
+<launch>
+    <node name="obstacle_node" pkg="obstacle_decy" type="obstacle_node" output="screen"/>
+    <node name="obstacle_visualization" pkg="obstacle_decy" type="obstacle_visualization" output="screen"/>
+</launch>

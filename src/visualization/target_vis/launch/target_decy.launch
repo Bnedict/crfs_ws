@@ -1,0 +1,4 @@
+<launch>
+    <node name="target_move" pkg="target_decy" type="target_move" output="screen"/>
+    <node name="target_visualization" pkg="target_decy" type="target_visualization" output="screen"/>
+</launch>

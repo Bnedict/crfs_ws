@@ -1,0 +1,22 @@
+<launch>
+    <arg name="Map_xmin" default="-50"/>
+    <arg name="Map_xmax" default="50"/>
+    <arg name="Map_ymin" default="-50"/>
+    <arg name="Map_ymax" default="50"/>
+    <arg name="length_" default="0.2"/>
+    <arg name="seeker_type" default="1"/>
+    <arg name="drone_count" default="4"/>
+
+    
+
+    <node name="detect_visualization" pkg="detect_visualization" type="detect_visualization" output="screen">
+        <param name="Map_xmin" value="$(arg Map_xmin)" />
+        <param name="Map_xmax" value="$(arg Map_xmax)" />
+        <param name="Map_ymin" value="$(arg Map_ymin)" />
+        <param name="Map_ymax" value="$(arg Map_ymax)" />
+        <param name="length_" value="$(arg length_)" />
+        <param name="seeker_type" value="$(arg seeker_type)" />
+        <param name="drone_count" value="$(arg drone_count)" />
+    </node>
+
+</launch>

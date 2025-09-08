@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>obstacle_decy</name>
+  <version>0.0.0</version>
+  <description>Obstacle visualization package</description>
+  <maintainer email="user@todo.todo">User</maintainer>
+  <license>BSD</license>
+
+  <build_depend>message_generation</build_depend>
+  <build_depend>roscpp</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>catkin</build_depend>
+  <build_depend>Obstacle</build_depend>
+  <build_depend>visualization_msgs</build_depend>
+
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>roscpp</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>catkin</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>Obstacle</exec_depend>
+</package>

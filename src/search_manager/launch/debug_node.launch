@@ -1,0 +1,40 @@
+<launch>
+
+<arg name="odom_topic" value="visual_slam/odom" />
+
+    <include file="$(find search_manager)/launch/debug_single.launch">
+        <arg name="drone_id" value="0"/>
+        <arg name="agent_type_" value="0"/>
+        <arg name="agent_task_" value="1"/>
+
+        <arg name="init_x_" value="-45.0"/>
+        <arg name="init_y_" value="8.0"/>
+        <arg name="init_z_" value="1"/>
+
+        <arg name="sensor_type_" value="1" />
+        <arg name="sensor_pd_" value="0.80" />
+        <arg name="sensor_pf_" value="0.00" />
+
+        <arg name="agent_num_" value="4"/>
+
+    </include>
+
+
+
+
+
+
+
+
+    <node name="detect_visualization" pkg="detect_visualization" type="detect_visualization" output="screen">
+    <param name="Map_xmin" value="-50" />
+    <param name="Map_xmax" value="50" />
+    <param name="Map_ymin" value="-50" />
+    <param name="Map_ymax" value="50" />
+    <param name="length_" value="0.2" />
+    <param name="seeker_type" value="1" />
+    <param name="drone_count" value="4" />  
+    </node>
+
+      
+</launch>

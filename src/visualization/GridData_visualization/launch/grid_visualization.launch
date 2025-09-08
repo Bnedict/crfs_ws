@@ -1,0 +1,7 @@
+<launch>
+    <!-- 启动第一个 RViz -->
+    <node name="rviz1" pkg="rviz" type="rviz" args="-d $(find grid_data_visualization)/rviz/sample.rviz" output="screen" />
+
+    <!-- 启动第二个 RViz -->
+    <node name="rviz2" pkg="rviz" type="rviz" args="-d $(find grid_data_visualization)/rviz/sample1.rviz" output="screen" />
+</launch>

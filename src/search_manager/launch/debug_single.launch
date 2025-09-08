@@ -1,0 +1,109 @@
+<launch>
+  <arg name="init_x_"/>
+  <arg name="init_y_"/>
+  <arg name="init_z_"/> 
+  <arg name="agent_type_"/>
+  <arg name="agent_task_"/>
+  <arg name="sensor_type_"/>
+  <arg name="sensor_pd_"/>
+  <arg name="sensor_pf_"/>
+  <arg name="agent_num_"/>
+
+  <arg name="drone_id"/>
+
+
+<node pkg="so3_quadrotor_simulator" type="quadrotor_simulator_so3" name="drone_$(arg drone_id)_quadrotor_simulator_so3" output="screen">
+        <param name="rate/odom" value="200.0"/>
+        <param name="simulator/init_state_x" value="$(arg init_x_)"/>
+        <param name="simulator/init_state_y" value="$(arg init_y_)"/>
+        <param name="simulator/init_state_z" value="$(arg init_z_)"/>
+
+        <remap from="~odom" to="drone_$(arg drone_id)_visual_slam/odom"/>
+        <remap from="~cmd" to="drone_$(arg drone_id)_so3_cmd"/>
+        <remap from="~force_disturbance" to="drone_$(arg drone_id)_force_disturbance"/>    
+        <remap from="~moment_disturbance" to="drone_$(arg drone_id)_moment_disturbance"/>        
+  </node>
+ 
+  <node pkg="nodelet" type="nodelet" args="standalone so3_control/SO3ControlNodelet" name="drone_$(arg drone_id)_so3_control" required="true" output="screen">
+        <param name="so3_control/init_state_x" value="$(arg init_x_)"/>
+        <param name="so3_control/init_state_y" value="$(arg init_y_)"/>
+        <param name="so3_control/init_state_z" value="$(arg init_z_)"/>
+        <remap from="~odom" to="drone_$(arg drone_id)_visual_slam/odom"/>
+        <remap from="~position_cmd" to="drone_$(arg drone_id)_planning/pos_cmd"/>
+        <remap from="~motors" to="drone_$(arg drone_id)_motors"/>
+        <remap from="~corrections" to="drone_$(arg drone_id)_corrections"/>
+        <remap from="~so3_cmd" to="drone_$(arg drone_id)_so3_cmd"/>
+        <rosparam file="$(find so3_control)/config/gains_hummingbird.yaml"/>
+        <rosparam file="$(find so3_control)/config/corrections_hummingbird.yaml"/>
+        <param name="mass" value="0.98"/>
+        <param name="use_angle_corrections " value="false"/>
+        <param name="use_external_yaw "      value="false"/>
+        <param name="gains/rot/z" value="1.0"/>    
+        <param name="gains/ang/z" value="0.1"/>        
+  </node>   
+  
+    <node pkg="odom_visualization" name="drone_$(arg drone_id)_odom_visualization" type="odom_visualization" output="screen">
+        <remap from="~odom" to="drone_$(arg drone_id)_visual_slam/odom"/>
+        <param name="color/a" value="1.0"/>    
+        <param name="color/r" value="0.0"/>        
+        <param name="color/g" value="0.0"/>        
+        <param name="color/b" value="0.0"/>       
+        <param name="covariance_scale" value="100.0"/>       
+        <param name="robot_scale" value="1.0"/>
+        <param name="tf45" value="false"/>
+        <param name="drone_id" value="$(arg drone_id)"/>
+  </node>
+
+  <node pkg="search_manager" name="drone_$(arg drone_id)_search_manager_node" type="search_manager" launch-prefix="gdb -ex run --args" output="screen">
+    <!-- agent_param -->
+    <remap from="~odom" to="drone_$(arg drone_id)_visual_slam/odom"/>
+    <param name="agent_id" value="$(arg drone_id)"/>
+    <param name="agent_type" value="$(arg agent_type_)"/>
+    <param name="agent_task" value="$(arg agent_task_)"/>
+    <param name="agent_num" value="$(arg agent_num_)"/>
+    <param name="history_size" value="30"/>
+    <param name="agent_range" value="60"/>
+    <!--dmpc_param -->
+    <param name="dmpc/safe_uav" value="1.0"/>
+    <param name="dmpc/safe_obs" value="1.5"/>
+    <param name="dmpc/apf_distance" value="10.0"/>
+    <param name="dmpc/apf_param1" value="0.6*10e-2"/>
+    <param name="dmpc/apf_param2" value="10.0"/>
+    <param name="dmpc/predict_horizon" value="3"/>
+    <param name="dmpc/w_jA1" value="10.0"/>
+    <param name="dmpc/w_jA2" value="10.0"/>
+    <param name="dmpc/w_jB" value="5.0"/>
+    <param name="dmpc/w_jC" value="5.0"/>
+    <param name="dmpc/safe_margin_x" value="0.9"/>
+    <param name="dmpc/safe_margin_y" value="0.9"/>
+    <!-- map_param -->
+    <param name="map/resolution" value="0.2" /> 
+    <param name="map/map_size_x" value="100.0"/>
+    <param name="map/map_size_y" value="100.0"/>
+    <param name="map/map_size_z" value="0.0"/>
+    <!-- sensor_porperty_param-->
+    <param name="Map_xmin" value="-50" />
+    <param name="Map_xmax" value="50" />
+    <param name="Map_ymin" value="-50" />
+    <param name="Map_ymax" value="50" />
+    <param name="length_" value="0.2" />
+    <param name="seeker_type" value="1" />
+    <!--prior_target_positon_info-->
+    <param name="target0_x" value="25"/>
+    <param name="target0_y" value="31"/>
+    <param name="target1_x" value="-30"/>
+    <param name="target1_y" value="33"/>
+    <param name="target2_x" value="-25"/>
+    <param name="target2_y" value="-13"/>
+    <!-- detect_param -->
+    <param name="sensor/type" value="$(arg sensor_type_)"/>
+    <param name="sensor/pd"   value="$(arg sensor_pd_)"/>
+    <param name="sensor/pf"   value="$(arg sensor_pf_)"/>
+    <!--init_position-->
+    <remap from="~position_cmd" to="drone_$(arg drone_id)_planning/pos_cmd"/>
+    <param name="init_x_" value="$(arg init_x_)"/>
+    <param name="init_y_" value="$(arg init_y_)"/>
+    <param name="init_z_" value="$(arg init_z_)"/>
+  </node>
+
+  </launch>
